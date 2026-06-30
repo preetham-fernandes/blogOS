@@ -7,13 +7,6 @@ before any tab content is rendered.
 
 import streamlit as st
 
-
-def _chk(key: str) -> str:
-    """Return ✅ if session key holds a non-empty value, else ⬜."""
-    val = st.session_state.get(key)
-    return "✅" if val is not None and val != {} and val != [] else "⬜"
-
-
 def render_sidebar() -> None:
     """Render branding, client selector, and progress tracker in the sidebar."""
     st.sidebar.title("📝 BlogOS")
@@ -57,18 +50,3 @@ def render_sidebar() -> None:
         ]:
             st.session_state[_key] = None
         st.rerun()
-
-    st.sidebar.divider()
-
-    # ── Progress tracker ──────────────────────────────────────────────────────
-    st.sidebar.markdown("**Cluster Progress:**")
-    st.sidebar.markdown(
-        f"""
-{_chk('active_cluster_brief')} Brief defined
-{_chk('serp_insight')} SERP insight done
-{_chk('active_cluster_layout')} 8-slot layout set
-{_chk('active_cluster_titles')} Titles generated
-{_chk('active_cluster_links')} Links mapped
-{_chk('active_cluster_authorities')} Authorities found
-"""
-    )

@@ -1,0 +1,22 @@
+{
+  "id": "execution",
+  "label": "Execution (How-To / Checklist)",
+  "emoji": "⚙️",
+  "description": "Consideration-stage post. Guides the reader through a process, checklist, or step-by-step action. Answers How questions.",
+  "role": "support",
+  "locked_to_slot": null,
+  "max_per_cluster": null,
+  "grounding": true,
+  "temperature": 0.3,
+  "operator_input_required": false,
+  "operator_fields": [],
+  "title_pattern": "How to [action], Step-by-step [process], [X]-step checklist",
+  "heading_structure": [
+    "H1 how-to question",
+    "H2 numbered steps with H3 sub-steps",
+    "H2 common mistakes",
+    "H2 FAQ"
+  ],
+  "gemini_slot_hint": "This slot targets how-to or procedural intent. Generate a title starting with How to or a step/checklist format. Address a specific action the ICP wants to take related to the cluster problem.",
+  "gemini_draft_hint": "Write as a step-by-step guide. Include a short intro, 4 to 6 numbered H2 steps, a common mistakes section, a FAQ, and a CTA to the hub or service page."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hub",
+  "label": "Hub / Pillar",
+  "emoji": "🏛️",
+  "description": "The main pillar post for the cluster. Broadly addresses the cluster problem. Can be a service page, complete guide, or problem-aligned overview. Type is locked to slot 1 but title and angle are flexible.",
+  "role": "hub",
+  "locked_to_slot": 1,
+  "max_per_cluster": 1,
+  "grounding": true,
+  "temperature": 0.3,
+  "operator_input_required": false,
+  "operator_fields": [],
+  "title_pattern": "broad, problem-aligned, geo-inclusive where relevant",
+  "heading_structure": [
+    "H1 broad topic",
+    "H2 sections covering sub-problems",
+    "H2 FAQ",
+    "H2 CTA section"
+  ],
+  "gemini_slot_hint": "This is the hub pillar post. Generate a broad, problem-aligned title that could serve as the main guide or service page for this cluster. Include geo if relevant. Do not make it listicle-style.",
+  "gemini_draft_hint": "Write as a comprehensive pillar page. Cover the problem broadly, include multiple H2 sections addressing sub-topics, a detailed FAQ, internal links to support posts, and a strong CTA aligned to the conversion goal."
+}

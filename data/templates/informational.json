@@ -1,0 +1,22 @@
+{
+  "id": "informational",
+  "label": "Informational (What / Why)",
+  "emoji": "💡",
+  "description": "Awareness-stage post. Explains the problem, key concept, or solution context. Answers What and Why questions.",
+  "role": "support",
+  "locked_to_slot": null,
+  "max_per_cluster": null,
+  "grounding": true,
+  "temperature": 0.3,
+  "operator_input_required": false,
+  "operator_fields": [],
+  "title_pattern": "What is [X], Why [problem happens], [X] explained",
+  "heading_structure": [
+    "H1 what/why question",
+    "H2 explanation sections",
+    "H2 common misconceptions",
+    "H2 FAQ"
+  ],
+  "gemini_slot_hint": "This slot targets awareness-stage informational intent. Generate a title that answers a What or Why question the ICP would search. Keep it educational, not salesy.",
+  "gemini_draft_hint": "Write as an informational explainer. Cover the key concept clearly, address common misconceptions, include a FAQ section, and end with a soft CTA pointing to the hub page."
+}

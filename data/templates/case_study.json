@@ -1,0 +1,24 @@
+{
+  "id": "case_study",
+  "label": "Case Study",
+  "emoji": "📋",
+  "description": "EEAT-focused post. AI generates a realistic, narrative-driven scenario showing real-world application and results for the cluster problem. Uses client service context, ICP, and geo to construct a credible story. Fully AI-led, no operator scenario input required.",
+  "role": "support",
+  "locked_to_slot": null,
+  "max_per_cluster": null,
+  "grounding": true,
+  "temperature": 0.5,
+  "operator_input_required": false,
+  "operator_fields": [],
+  "title_pattern": "How [persona] solved [problem] in [geo], [X] results in [timeframe], Real story: [problem] to [outcome]",
+  "heading_structure": [
+    "H1 narrative title",
+    "H2 the situation",
+    "H2 the approach",
+    "H2 the results",
+    "H2 key takeaways",
+    "H2 FAQ"
+  ],
+  "gemini_slot_hint": "This slot is a case study. Generate a narrative title that shows a realistic persona solving the cluster problem with a measurable or meaningful outcome. Use geo and ICP context. Keep it believable and specific.",
+  "gemini_draft_hint": "Write as an AI-generated case study. Create a realistic persona from the ICP. Describe their situation, the approach they took using the client service, and the outcome. Use storytelling tone. Include a key takeaways section and a FAQ. Ground in realistic benchmarks for the service and geo. Do not fabricate specific named businesses."
+}

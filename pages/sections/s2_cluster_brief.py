@@ -120,38 +120,22 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
                 cluster_slug = re.sub(r"-{2,}", "-", cluster_slug).strip("-")
                 cluster_id_new = f"{client_id}-{cluster_slug}"
 
-                # Duplicate protection — block if already saved in clusters
-                _saved_clusters = st.session_state.clusters.get(client_id, [])
-                _duplicate_saved = any(
-                    c.get("cluster_id") == cluster_id_new
-                    for c in _saved_clusters
-                )
-
-                if _duplicate_saved:
-                    st.error(
-                        "A cluster with this name already exists for this client. "
-                        "Change the cluster name."
-                    )
-                else:
-                    cluster_brief = {
-                        "cluster_id": cluster_id_new,
-                        "client_id": client_id,
-                        "client_name": client.get("name", ""),
-                        "cluster_name": cluster_name_clean,
-                        "problem_statement": f_problem_statement.strip(),
-                        "strategist_notes": f_strategist_notes.strip(),
-                        "icp": client.get("icp", ""),
-                        "geo": client.get("geo", ""),
-                        "services": client.get("services", []),
-                        "primary_service_url": client.get(
-                            "primary_service_url", ""
-                        ),
-                        "conversion_goal": client.get("conversion_goal", ""),
-                        "status": "brief_defined",
-                    }
-                    st.session_state.active_cluster_brief = cluster_brief
-                    st.success("Cluster brief saved.")
-                    st.rerun()
+                st.session_state.active_cluster_brief = {
+                    "cluster_id": cluster_id_new,
+                    "client_id": client_id,
+                    "client_name": client.get("name", ""),
+                    "cluster_name": cluster_name_clean,
+                    "problem_statement": f_problem_statement.strip(),
+                    "strategist_notes": f_strategist_notes.strip(),
+                    "icp": client.get("icp", ""),
+                    "geo": client.get("geo", ""),
+                    "services": client.get("services", []),
+                    "primary_service_url": client.get("primary_service_url", ""),
+                    "conversion_goal": client.get("conversion_goal", ""),
+                    "status": "brief_defined",
+                }
+                st.success("Cluster brief saved.")
+                st.rerun()
 
     # ── Active brief preview card ─────────────────────────────────────────────
     _saved_brief = st.session_state.active_cluster_brief

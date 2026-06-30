@@ -1,0 +1,23 @@
+{
+  "id": "buying_helper",
+  "label": "Buying Helper (Compare / Cost)",
+  "emoji": "💰",
+  "description": "Decision-stage post. Helps the reader make a purchase or commitment decision. Covers cost breakdowns, comparisons, best options, and worth-it assessments. Opinion backed by evidence.",
+  "role": "support",
+  "locked_to_slot": null,
+  "max_per_cluster": null,
+  "grounding": true,
+  "temperature": 0.5,
+  "operator_input_required": false,
+  "operator_fields": [],
+  "title_pattern": "[X] cost in [geo], [A] vs [B] which is better, Is [X] worth it",
+  "heading_structure": [
+    "H1 cost or comparison question",
+    "H2 breakdown sections",
+    "H2 comparison table",
+    "H2 verdict",
+    "H2 FAQ"
+  ],
+  "gemini_slot_hint": "This slot targets buying-decision intent. Generate a title focused on cost, comparison, or worth-it framing. Back the angle with evidence. Include geo if relevant to pricing.",
+  "gemini_draft_hint": "Write as a buying guide. Include a cost breakdown or comparison table, an evidence-backed verdict section, a FAQ, and a strong CTA. Use real-world figures where available via grounding. Avoid vague claims — every recommendation needs a reason."
+}

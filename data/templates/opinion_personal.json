@@ -1,0 +1,28 @@
+{
+  "id": "opinion_personal",
+  "label": "Opinion / Personal View",
+  "emoji": "🎙️",
+  "description": "High-trust, human-voice post. POV, lessons learned, expert commentary. Strong EEAT through personal authority. Operator provides the human substance; AI structures and expands.",
+  "role": "support",
+  "locked_to_slot": null,
+  "max_per_cluster": 1,
+  "grounding": false,
+  "temperature": 0.85,
+  "operator_input_required": true,
+  "operator_fields": [
+    "pov_angle",
+    "expert_name",
+    "lesson_learned",
+    "personal_commentary_notes"
+  ],
+  "title_pattern": "Why I believe [X], The truth about [problem], [X] lessons from [experience]",
+  "heading_structure": [
+    "H1 opinion title",
+    "H2 the context",
+    "H2 the argument or lesson",
+    "H2 what this means for you",
+    "H2 final thoughts"
+  ],
+  "gemini_slot_hint": "This slot is an opinion or personal view post. Generate a title that takes a clear stance or shares a personal insight on the cluster problem. It should feel like it comes from a real expert, not a brand. Use first-person framing where natural.",
+  "gemini_draft_hint": "Write in a human, expert voice. Use the operator provided POV angle, expert name, and lesson learned as the backbone. Do not over-structure — this should feel like a real person speaking. Avoid generic advice. Include the personal commentary notes from the operator. End with a genuine, non-pushy CTA."
+}
