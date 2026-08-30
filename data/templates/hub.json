@@ -2,7 +2,7 @@
   "id": "hub",
   "label": "Hub / Pillar",
   "emoji": "🏛️",
-  "description": "The main pillar post for the cluster. Broadly addresses the cluster problem. Can be a service page, complete guide, or problem-aligned overview. Type is locked to slot 1 but title and angle are flexible.",
+  "description": "The main pillar post for the cluster. It should read as a natural, cohesive explanation of the client's core problem, while connecting readers to the support articles for depth. The hub is drafted after the support structure is defined so it can synthesize the cluster into one authoritative narrative.",
   "role": "hub",
   "locked_to_slot": 1,
   "max_per_cluster": 1,
@@ -10,13 +10,83 @@
   "temperature": 0.3,
   "operator_input_required": false,
   "operator_fields": [],
+  "fallback_behavior_if_missing_operator_input": "not_applicable_no_operator_fields_required",
+  "min_word_count": 2000,
+  "max_word_count": 2800,
   "title_pattern": "broad, problem-aligned, geo-inclusive where relevant",
+  "slot_field_bindings": {
+    "recommended_cluster_direction": "hub_angle_seed",
+    "support_slot_summaries": "section_blueprints",
+    "conversion_goal": "primary_cta",
+    "target_queries": "seo_phrasing_reference",
+    "cluster_narrative_seed": "cluster_narrative",
+    "section_priority_order": "flow_order"
+  },
+  "narrative_support": {
+    "cluster_narrative_required": true,
+    "reader_journey_required": true,
+    "section_flow_logic_required": true,
+    "natural_transition_notes_required": true,
+    "support_mapping_required": true
+  },
+  "seo_support": {
+    "primary_keyword_focus_required": true,
+    "secondary_keyword_support_required": true,
+    "entity_terms_to_include_required": true,
+    "broad_problem_term_alignment_required": true
+  },
+  "aeo_support": {
+    "direct_answer_intro_required": true,
+    "answer_extraction_blocks_required": true,
+    "faq_answer_style": "short_explicit_self_contained",
+    "summary_blocks_required": true
+  },
+  "geo_support": {
+    "search_intent_synthesis_required": true,
+    "semantic_consistency_across_cluster_required": true,
+    "named_entities_required": true,
+    "clear_relationship_between_hub_and_supports_required": true
+  },
+  "authority_support": {
+    "authority_proof_points_required": true,
+    "experience_led_commentary_required": true,
+    "when_this_applies_required": true,
+    "limits_or_exceptions_required": true,
+    "cluster_level_recommendation_required": true
+  },
+  "must_include": [
+    "clear direct answer near the top",
+    "natural explanation of the overall problem",
+    "sections that synthesize the main support angles instead of duplicating them",
+    "contextual internal links to support posts",
+    "reader journey from problem to next step",
+    "answer-ready summary blocks",
+    "experience or authority-led commentary",
+    "FAQ section",
+    "strong CTA aligned to the conversion goal"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": false,
+    "may_link_to_siblings": true,
+    "anchor_style": "contextual, navigational, problem-solution oriented",
+    "preferred_targets": ["all support slots"]
+  },
+  "avoid": [
+    "listicle framing",
+    "trying to fully replace every support article",
+    "thin service-page copy with no educational depth",
+    "orphan sections with no link-outs to supporting assets",
+    "copy-pasting support article summaries without synthesis",
+    "forced internal links that interrupt flow"
+  ],
   "heading_structure": [
     "H1 broad topic",
-    "H2 sections covering sub-problems",
+    "H2 direct answer or overview",
+    "H2 key sub-problem or solution path sections",
+    "H2 what this means in practice",
     "H2 FAQ",
     "H2 CTA section"
   ],
-  "gemini_slot_hint": "This is the hub pillar post. Generate a broad, problem-aligned title that could serve as the main guide or service page for this cluster. Include geo if relevant. Do not make it listicle-style.",
-  "gemini_draft_hint": "Write as a comprehensive pillar page. Cover the problem broadly, include multiple H2 sections addressing sub-topics, a detailed FAQ, internal links to support posts, and a strong CTA aligned to the conversion goal."
+  "gemini_slot_hint": "This is the hub pillar post. Generate a broad, problem-aligned title that could serve as the main guide or service page for this cluster. Include geo if relevant. Do not make it listicle-style. The title should feel like the parent page for the cluster, not just another support article.",
+  "gemini_draft_hint": "Write as a comprehensive pillar page drafted after the support slots are finalized. Use recommended_cluster_direction as the strategic anchor, cluster_narrative_seed as the narrative thread, support_slot_summaries as the basis for section planning, and section_priority_order to shape flow. The article should read as one cohesive explanation of the problem and the major solution paths, not as a stitched set of summaries. Use target_queries as phrasing guidance, include direct-answer and summary blocks for answer extraction, synthesize the cluster's main lessons, link naturally to the relevant support posts, explain what applies and where there are limits or exceptions, and end with a strong CTA aligned to conversion_goal."
 }

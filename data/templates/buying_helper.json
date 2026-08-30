@@ -1,23 +1,185 @@
 {
   "id": "buying_helper",
-  "label": "Buying Helper (Compare / Cost)",
+  "label": "Buying Helper",
   "emoji": "💰",
-  "description": "Decision-stage post. Helps the reader make a purchase or commitment decision. Covers cost breakdowns, comparisons, best options, and worth-it assessments. Opinion backed by evidence.",
+  "description": "Decision-support page that helps a reader move from researching to choosing. Targets commercial investigation and pre-transactional intent (best X, X vs Y, cost of X, which plan should I choose). Compares options or plans transparently, explains pricing and trade-offs, and gives clear, segmented recommendations. Functions as the 'how to choose / pricing' page in the cluster.",
   "role": "support",
   "locked_to_slot": null,
   "max_per_cluster": null,
   "grounding": true,
-  "temperature": 0.5,
-  "operator_input_required": false,
-  "operator_fields": [],
-  "title_pattern": "[X] cost in [geo], [A] vs [B] which is better, Is [X] worth it",
-  "heading_structure": [
-    "H1 cost or comparison question",
-    "H2 breakdown sections",
-    "H2 comparison table",
-    "H2 verdict",
-    "H2 FAQ"
+  "temperature": 0.4,
+  "operator_input_required": true,
+  "operator_fields": [
+    "icp_and_core_problem",
+    "options_or_plans_to_include",
+    "evaluation_criteria_priority",
+    "known_price_ranges",
+    "non_negotiable_constraints"
   ],
-  "gemini_slot_hint": "This slot targets buying-decision intent. Generate a title focused on cost, comparison, or worth-it framing. Back the angle with evidence. Include geo if relevant to pricing.",
-  "gemini_draft_hint": "Write as a buying guide. Include a cost breakdown or comparison table, an evidence-backed verdict section, a FAQ, and a strong CTA. Use real-world figures where available via grounding. Avoid vague claims — every recommendation needs a reason."
+  "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+  "min_word_count": 1600,
+  "max_word_count": 2400,
+  "title_pattern": "Best [category] for [ICP] in [year]: pricing, options and how to choose, [Product/Service] pricing in [year]: plans, costs and how to decide, [A] vs [B] vs [C]: honest comparison for [use case] ([year])",
+  "slot_field_bindings": {
+    "icp_and_core_problem": "audience_and_problem_context",
+    "options_or_plans_to_include": "options_data",
+    "evaluation_criteria_priority": "criteria_list",
+    "known_price_ranges": "pricing_data",
+    "non_negotiable_constraints": "constraint_notes",
+    "content_angle": "framing_directive",
+    "target_queries": "seo_phrasing_reference",
+    "conversion_goal": "primary_cta"
+  },
+  "fact_verifiability_rule": "every price, feature, or comparative claim must trace to a grounded source or operator-confirmed input; never invent specifics",
+  "tldr_verdict_block": {
+    "required": true,
+    "fields": {
+      "verdict_summary": "1-2 sentence overall recommendation",
+      "best_overall": "string",
+      "best_budget": "string",
+      "best_for_segments": [
+        {
+          "segment": "string",
+          "recommended_option": "string",
+          "reason": "string"
+        }
+      ]
+    }
+  },
+  "comparison_table_required": true,
+  "comparison_table_schema": {
+    "columns": [
+      "option_name",
+      "price_range",
+      "key_strengths",
+      "key_weaknesses",
+      "best_for"
+    ],
+    "max_words_per_cell": 10,
+    "placement_rule": "within first 600 words"
+  },
+  "evaluation_methodology": {
+    "required": true,
+    "fields": [
+      "criteria_used",
+      "why_these_criteria_matter",
+      "data_sources"
+    ]
+  },
+  "option_breakdown_schema": {
+    "required": true,
+    "fields": [
+      "what_it_is",
+      "top_strengths",
+      "key_limitations",
+      "pricing_structure",
+      "best_for_use_case"
+    ],
+    "target_word_count_per_option": "200-400"
+  },
+  "head_to_head_factors": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 6,
+    "item_schema": [
+      "factor_name",
+      "why_it_matters",
+      "comparative_analysis",
+      "declared_winner_or_condition"
+    ]
+  },
+  "use_case_recommendations": {
+    "required": true,
+    "min_items": 3,
+    "item_schema": [
+      "profile_name",
+      "scenario_description",
+      "recommended_options",
+      "reasoning"
+    ]
+  },
+  "decision_checklist": {
+    "required": true,
+    "min_items": 4,
+    "description": "self-assessment questions the reader answers before matching to a recommendation (budget, must-haves, team size, growth horizon, compliance/local requirements)"
+  },
+  "objections_and_tradeoffs": {
+    "required": true,
+    "min_items": 3,
+    "item_schema": [
+      "objection",
+      "honest_response",
+      "mitigation"
+    ]
+  },
+  "seo_support": {
+    "commercial_keyword_in_title_required": true,
+    "entity_terms_to_include_required": true,
+    "secondary_keyword_support_required": true
+  },
+  "aeo_support": {
+    "tldr_block_required": true,
+    "table_extractable_format_required": true,
+    "faq_answer_style": "short_explicit_self_contained"
+  },
+  "geo_support": {
+    "claim_support_required": true,
+    "named_entities_required": true,
+    "transparent_criteria_required": true
+  },
+  "authority_support": {
+    "balanced_analysis_required": true,
+    "disclosure_of_own_service_required": true,
+    "limits_or_exceptions_required": true
+  },
+  "must_include": [
+    "TL;DR verdict paragraph and quick-picks list near the top",
+    "comparison table within the first 600 words (options/plans, price, strengths, weaknesses, best-for)",
+    "explicit evaluation criteria and methodology section",
+    "consistent per-option or per-plan breakdown (what it is, strengths, limitations, pricing, best-for)",
+    "head-to-head comparison sections by decision factor with a declared winner or condition per factor",
+    "use-case recommendation profiles naming specific options for specific segments",
+    "a short decision checklist the reader can self-apply",
+    "honest objections, risks, and trade-offs section, including limitations of the agency's own option if included",
+    "transparent disclosure if the agency's own product/service is among the options compared",
+    "FAQ section answering commercial-intent questions",
+    "CTA tied to the conversion goal plus links to hub, case study, and execution post"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": true,
+    "must_link_to_case_study": true,
+    "must_link_to_execution": true,
+    "must_receive_link_from_hub_as": "how_to_choose_or_pricing_page",
+    "anchor_style": "commercial, decision-oriented",
+    "preferred_targets": [
+      "hub",
+      "case study",
+      "execution post"
+    ]
+  },
+  "avoid": [
+    "one-sided sales copy disguised as a comparison",
+    "inventing prices, features, or specs not grounded or operator-confirmed",
+    "vague recommendations with no named option or segment",
+    "comparison tables placed too late in the article to be extractable",
+    "skipping methodology and jumping straight to opinions",
+    "omitting trade-offs or limitations of the recommended or own option",
+    "generic listicle tone with no clear decision framework"
+  ],
+  "heading_structure": [
+    "H1 buying helper title",
+    "H2 who this guide is for and what it covers",
+    "H2 quick verdict and top picks",
+    "H2 comparison table / options overview",
+    "H2 how we evaluated these options",
+    "H2 option breakdowns",
+    "H2 head-to-head comparison by factor",
+    "H2 which option is right for you",
+    "H2 decision checklist",
+    "H2 objections, risks, and trade-offs",
+    "H2 FAQ",
+    "H2 CTA section"
+  ],
+  "gemini_slot_hint": "This slot is a buying-helper / decision-support post. Generate a title with a commercial keyword (best, vs, pricing, cost) that signals this page helps evaluate options or pricing for the cluster problem. Title should name the category or comparison clearly.",
+  "gemini_draft_hint": "Write as a transparent, decision-support buying guide grounded in real data (never invented pricing or specs). Open with who the guide is for and what it will answer, then a TL;DR verdict with quick picks. Include a comparison table within the first 600 words using comparison_table_schema. Explain evaluation_methodology before analysis begins. Use option_breakdown_schema for each option in options_or_plans_to_include. Cover head_to_head_factors with a declared winner or condition per factor. Provide use_case_recommendations naming specific options per segment. Include a short decision_checklist and an honest objections_and_tradeoffs section, disclosing clearly if the agency's own service is among the options. Use icp_and_core_problem, known_price_ranges, and non_negotiable_constraints as factual backbone, content_angle as framing directive, and target_queries as phrasing guidance only. Link to hub, case study, and an execution post. Close with FAQ and a CTA aligned to conversion_goal. If operator input is missing, generate using public/grounded data only and flag the asset for review."
 }

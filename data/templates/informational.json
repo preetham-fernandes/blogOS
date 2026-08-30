@@ -1,22 +1,211 @@
 {
   "id": "informational",
-  "label": "Informational (What / Why)",
+  "label": "Informational / Concept Explainer",
   "emoji": "💡",
-  "description": "Awareness-stage post. Explains the problem, key concept, or solution context. Answers What and Why questions.",
+  "description": "Concept or issue explainer that clarifies what, why, and the key dimensions of a topic for the ICP. Expands one subtopic or dimension of the hub's core problem in enough depth to stand alone, while deliberately deferring deeper how-to detail to execution posts and decision support to buying_helper posts. Functions as a supporting node in the cluster.",
   "role": "support",
   "locked_to_slot": null,
   "max_per_cluster": null,
   "grounding": true,
-  "temperature": 0.3,
-  "operator_input_required": false,
-  "operator_fields": [],
-  "title_pattern": "What is [X], Why [problem happens], [X] explained",
-  "heading_structure": [
-    "H1 what/why question",
-    "H2 explanation sections",
-    "H2 common misconceptions",
-    "H2 FAQ"
+  "temperature": 0.4,
+  "operator_input_required": true,
+  "operator_fields": [
+    "concept_name_and_primary_question",
+    "icp_and_context",
+    "cluster_problem_link",
+    "key_components_to_cover",
+    "typical_examples_or_use_cases"
   ],
-  "gemini_slot_hint": "This slot targets awareness-stage informational intent. Generate a title that answers a What or Why question the ICP would search. Keep it educational, not salesy.",
-  "gemini_draft_hint": "Write as an informational explainer. Cover the key concept clearly, address common misconceptions, include a FAQ section, and end with a soft CTA pointing to the hub page."
+  "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+  "min_word_count": 1500,
+  "max_word_count": 2400,
+  "title_pattern": "What is [concept] in [industry/context]? Definition, examples and key insights, [Concept] explained: how it works, why it matters, and common mistakes, [Concept] in [region/segment]: basics, benefits, and best practices",
+  "slot_field_bindings": {
+    "concept_name_and_primary_question": "concept_and_question",
+    "icp_and_context": "audience_and_context",
+    "cluster_problem_link": "cluster_problem_reference",
+    "key_components_to_cover": "components_data",
+    "typical_examples_or_use_cases": "examples_data",
+    "content_angle": "framing_directive",
+    "target_queries": "seo_phrasing_reference",
+    "conversion_goal": "primary_cta"
+  },
+  "fact_verifiability_rule": "every definition, fact, statistic, or example must trace to a grounded source or operator-confirmed input; never invent frameworks that contradict agency strategy",
+  "heading_quality_rule": "headings must be meaningful question or statement headings, not decorative phrases",
+  "toc_required_if": "word_count > 1500 or dimensions_covered > 4",
+  "core_definition_block": {
+    "required": true,
+    "fields": {
+      "heading": "What Is [Concept]?",
+      "snippet_definition": "40-60 word plain-language definition for featured snippet and AI extraction",
+      "expanded_explanation": "longer paragraph expanding the definition for human readers"
+    }
+  },
+  "importance_and_use_cases": {
+    "required": true,
+    "fields": {
+      "why_it_matters": "2-3 paragraphs connecting the concept to business outcomes and the cluster's core problem",
+      "typical_use_cases": {
+        "min_items": 3,
+        "max_items": 5
+      }
+    }
+  },
+  "components_or_dimensions": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 8,
+    "item_schema": [
+      "name",
+      "short_definition",
+      "why_it_matters_or_how_it_works",
+      "domain_specific_nuance"
+    ]
+  },
+  "how_it_works_overview": {
+    "required": true,
+    "fields": {
+      "mechanics_explanation": "1-2 paragraphs describing the mechanism or flow at a conceptual level",
+      "input_process_output_flow": "optional simple bullet flow",
+      "links_to_execution_post": true
+    }
+  },
+  "benefits_and_limitations": {
+    "required": true,
+    "fields": {
+      "benefits": {
+        "min_items": 3,
+        "max_items": 6
+      },
+      "risks_or_limitations": {
+        "min_items": 3,
+        "max_items": 6
+      }
+    }
+  },
+  "common_mistakes_or_misconceptions": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 7,
+    "item_schema": [
+      "misconception",
+      "correction_explanation"
+    ]
+  },
+  "practical_applications_examples": {
+    "required": true,
+    "min_items": 2,
+    "max_items": 4,
+    "item_schema": [
+      "scenario_description",
+      "how_concept_applied",
+      "outcome_or_change"
+    ]
+  },
+  "cluster_strategy_fit": {
+    "required": true,
+    "fields": {
+      "relation_to_hub_topic": "string",
+      "relevant_template_links": [
+        {
+          "template_type": "execution",
+          "link_purpose": "how to implement this concept step by step"
+        },
+        {
+          "template_type": "buying_helper",
+          "link_purpose": "how to choose tools/services for this concept"
+        },
+        {
+          "template_type": "case_study",
+          "link_purpose": "real example of this concept driving results"
+        },
+        {
+          "template_type": "opinion_personal",
+          "link_purpose": "our stance on prioritizing this concept"
+        }
+      ]
+    }
+  },
+  "key_takeaways": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 6,
+    "description": "summary bullets covering definition, importance, key components, benefits/risks, and where to go next in the cluster"
+  },
+  "seo_support": {
+    "primary_informational_keyword_in_title_required": true,
+    "entity_terms_to_include_required": true,
+    "secondary_keyword_support_required": true
+  },
+  "aeo_support": {
+    "snippet_definition_required": true,
+    "key_takeaways_summary_required": true,
+    "faq_answer_style": "short_explicit_self_contained"
+  },
+  "geo_support": {
+    "claim_support_required": true,
+    "named_entities_required": true,
+    "information_gain_required": true
+  },
+  "authority_support": {
+    "balanced_benefits_and_risks_required": true,
+    "common_mistakes_required": true,
+    "who_this_applies_to_required": true
+  },
+  "must_include": [
+    "intro stating audience, problem framing, and what the article will cover, with a one-line connection to the hub",
+    "table of contents when word count or dimension count exceeds toc_required_if thresholds",
+    "core definition block with a 40-60 word snippet-friendly definition",
+    "why it matters section connecting the concept to business outcomes and the cluster problem",
+    "components/types/dimensions breakdown with 3-8 named parts",
+    "how it works overview explaining mechanics at a conceptual level",
+    "balanced benefits and risks/limitations section",
+    "common mistakes or misconceptions section with corrections",
+    "2-4 practical application examples",
+    "explicit cluster strategy fit section naming relevant execution, buying_helper, case_study, and opinion links",
+    "key takeaways summary block",
+    "FAQ section addressing definitional, scope, and practical questions",
+    "CTA tied to the conversion goal plus links to hub, execution, and buying helper posts"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": true,
+    "must_link_to_execution": true,
+    "must_link_to_buying_helper": true,
+    "may_link_to_siblings": true,
+    "anchor_style": "explanatory, question-answering",
+    "preferred_targets": [
+      "hub",
+      "execution post",
+      "buying helper post",
+      "case study or opinion post"
+    ]
+  },
+  "avoid": [
+    "shallow definitions with no components/dimensions breakdown",
+    "skipping the why-it-matters section and jumping straight to details",
+    "one-sided benefits with no risks or limitations",
+    "no common mistakes or misconceptions addressed",
+    "decorative headings that do not answer a question or state a concept",
+    "duplicating full step-by-step instructions instead of deferring to the execution post",
+    "no explicit connection back to the hub or cluster strategy",
+    "inventing facts, statistics, or frameworks not grounded or operator-confirmed"
+  ],
+  "heading_structure": [
+    "H1 informational title",
+    "H2 introduction",
+    "H2 table of contents (conditional)",
+    "H2 what is [concept]",
+    "H2 why [concept] matters",
+    "H2 key components of [concept]",
+    "H2 how [concept] works in practice",
+    "H2 benefits and limitations",
+    "H2 common mistakes and misconceptions",
+    "H2 examples of [concept] in practice",
+    "H2 where [concept] fits in your strategy",
+    "H2 key takeaways",
+    "H2 FAQ",
+    "H2 CTA section"
+  ],
+  "gemini_slot_hint": "This slot is an informational concept explainer. Generate a title that clearly states the concept/question and hints at the value of reading (definition, examples, key insights). Use informational search phrasing like 'what is,' 'explained,' or 'basics and best practices.'",
+  "gemini_draft_hint": "Write as a complete but focused concept explainer covering one subtopic of the cluster's core problem in depth, deferring full step-by-step detail to execution posts and decision support to buying_helper posts. Open with audience, problem framing, and what the article covers, referencing the hub in one line. Include core_definition_block with a snippet-friendly 40-60 word definition, then importance_and_use_cases, components_or_dimensions (3-8 named parts), how_it_works_overview, benefits_and_limitations, common_mistakes_or_misconceptions, and practical_applications_examples. Use concept_name_and_primary_question, icp_and_context, cluster_problem_link, key_components_to_cover, and typical_examples_or_use_cases as the factual backbone, content_angle as framing directive, and target_queries as phrasing guidance only. Include an explicit cluster_strategy_fit section naming relevant execution, buying_helper, case_study, and opinion links, then key_takeaways. Close with FAQ and a CTA aligned to conversion_goal, linking to hub, execution, and buying helper posts. If operator input is missing, generate using public/grounded data only and flag the asset for review."
 }

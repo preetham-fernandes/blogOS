@@ -20,11 +20,16 @@ def load_template(template_id: str) -> dict:
 
 @lru_cache(maxsize=1)
 def load_all_templates() -> dict[str, dict]:
-    """Load and return all 6 templates as a dict keyed by id, sorted alphabetically."""
-    templates = {}
+    """Load and return all templates as a dict keyed by id, sorted alphabetically."""
+    templates: dict[str, dict] = {}
     for path in sorted(TEMPLATES_DIR.glob("*.json")):
         with path.open("r", encoding="utf-8") as f:
             template = json.load(f)
+        # Skip any non-template JSON (e.g. condensed metadata) that doesn't have an 'id'
+        if "id" not in template:
+            # Optional: print a one-time warning so you know which file is being skipped
+            print(f"[templates] Skipping non-template JSON file without 'id': {path.name}")
+            continue
         templates[template["id"]] = template
     return templates
 

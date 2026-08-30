@@ -2,23 +2,135 @@
   "id": "case_study",
   "label": "Case Study",
   "emoji": "📋",
-  "description": "EEAT-focused post. AI generates a realistic, narrative-driven scenario showing real-world application and results for the cluster problem. Uses client service context, ICP, and geo to construct a credible story. Fully AI-led, no operator scenario input required.",
+  "description": "EEAT-focused post built from public, third-party/industry data or clearly documented examples related to the cluster problem \u2014 never the agency's own client work. Shows how the problem played out in a real-world situation, what was tried before, what changed, what outcomes were observed, and what similar businesses can learn from it. Functions as proof content supporting the hub and buying helper posts.",
   "role": "support",
   "locked_to_slot": null,
-  "max_per_cluster": null,
+  "max_per_cluster": 1,
   "grounding": true,
-  "temperature": 0.5,
-  "operator_input_required": false,
-  "operator_fields": [],
-  "title_pattern": "How [persona] solved [problem] in [geo], [X] results in [timeframe], Real story: [problem] to [outcome]",
-  "heading_structure": [
-    "H1 narrative title",
-    "H2 the situation",
-    "H2 the approach",
-    "H2 the results",
-    "H2 key takeaways",
-    "H2 FAQ"
+  "temperature": 0.4,
+  "operator_input_required": true,
+  "operator_fields": [
+    "case_entity",
+    "case_sector_and_region",
+    "core_problem_statement",
+    "top_metrics_or_outcomes",
+    "approach_steps_summary",
+    "notable_constraints_or_decisions"
   ],
-  "gemini_slot_hint": "This slot is a case study. Generate a narrative title that shows a realistic persona solving the cluster problem with a measurable or meaningful outcome. Use geo and ICP context. Keep it believable and specific.",
-  "gemini_draft_hint": "Write as an AI-generated case study. Create a realistic persona from the ICP. Describe their situation, the approach they took using the client service, and the outcome. Use storytelling tone. Include a key takeaways section and a FAQ. Ground in realistic benchmarks for the service and geo. Do not fabricate specific named businesses."
+  "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+  "min_word_count": 1400,
+  "max_word_count": 2000,
+  "title_pattern": "How [Company] increased [metric] by [X%] using [approach] in [industry/region], Inside [Company]'s [outcome]: a real-world [cluster topic] case study",
+  "slot_field_bindings": {
+    "content_angle": "analysis_frame",
+    "primary_question": "case_question",
+    "subtopics_covered": "analysis_points",
+    "conversion_goal": "cta_offer",
+    "target_queries": "seo_phrasing_reference",
+    "case_entity": "subject_entity",
+    "top_metrics_or_outcomes": "results_data"
+  },
+  "source_transparency": {
+    "source_list_required": true,
+    "minimum_source_count": 3,
+    "preferred_source_types": [
+      "official company pages",
+      "public reports",
+      "platform documentation",
+      "credible industry publications"
+    ]
+  },
+  "snapshot_box": {
+    "required": true,
+    "fields": [
+      "company",
+      "context",
+      "challenge",
+      "approach",
+      "results"
+    ]
+  },
+  "narrative_beats_required": [
+    "background_and_context",
+    "prior_approaches_that_did_not_work",
+    "challenge_or_problem",
+    "approach_or_strategy",
+    "implementation_highlights",
+    "results_and_outcomes",
+    "lessons_and_takeaways",
+    "cluster_integration_section"
+  ],
+  "seo_support": {
+    "primary_keyword_focus_required": true,
+    "secondary_keyword_support_required": true,
+    "entity_terms_to_include_required": true
+  },
+  "aeo_support": {
+    "direct_answer_box_required": true,
+    "key_findings_summary_required": true,
+    "faq_answer_style": "short_explicit_self_contained"
+  },
+  "geo_support": {
+    "claim_support_required": true,
+    "named_entities_required": true,
+    "verifiability_rule": "every major factual claim must map to a public source or operator-confirmed input"
+  },
+  "authority_support": {
+    "expert_interpretation_required": true,
+    "limits_of_case_required": true,
+    "who_this_applies_to_required": true,
+    "who_this_does_not_apply_to_required": true
+  },
+  "must_include": [
+    "named or clearly documented public example when available",
+    "snapshot/overview box near the top (company, context, challenge, approach, results)",
+    "background and market context establishing the entity",
+    "what they had already tried and why it fell short",
+    "problem context tied directly to the cluster's core problem",
+    "approach or strategy overview with 3-5 key moves",
+    "implementation highlights that make the approach concrete",
+    "results and outcomes with headline and secondary metrics",
+    "expert interpretation of why the outcome matters",
+    "explicit cluster integration section explaining how this case fits the cluster and linking to hub, execution, and buying helper posts",
+    "3-5 generalized lessons and takeaways",
+    "limits of the example or where it may not apply",
+    "FAQ section",
+    "CTA tied to the conversion goal"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": true,
+    "must_link_to_execution": true,
+    "must_link_to_buying_helper": true,
+    "may_link_to_siblings": true,
+    "anchor_style": "contextual, evidence-led",
+    "preferred_targets": [
+      "hub",
+      "related execution post",
+      "related buying helper post"
+    ]
+  },
+  "avoid": [
+    "using the agency's own client work as the case subject",
+    "inventing named companies or fabricated hard metrics",
+    "empty storytelling with no lesson",
+    "turning the piece into a generic explainer",
+    "overclaiming causality without evidence",
+    "burying the takeaway too deep in the article",
+    "treating the case study as an isolated portfolio piece disconnected from the cluster"
+  ],
+  "heading_structure": [
+    "H1 case study title",
+    "H2 snapshot / overview",
+    "H2 background and context",
+    "H2 the challenge (what was broken, what they tried before)",
+    "H2 the approach or strategy",
+    "H2 implementation highlights",
+    "H2 results and outcomes",
+    "H2 lessons and takeaways",
+    "H2 how this fits the [cluster topic] strategy",
+    "H2 FAQ",
+    "H2 CTA section"
+  ],
+  "gemini_slot_hint": "This slot is a third-party or industry case study, never the agency's own client work. Generate a title that names the company/entity and the key outcome achieved, tied to the cluster problem. Keep it evidence-led and believable, not sensational.",
+  "gemini_draft_hint": "Write as an analytical, proof-driven case study using public data, operator-confirmed inputs, or clearly documented third-party examples only. Open with a snapshot/overview box (company, context, challenge, approach, results). Establish background and market context, describe what was tried before and why it fell short, then walk through the approach, implementation highlights, and measurable results. Use case_entity, top_metrics_or_outcomes, and approach_steps_summary as the factual backbone, primary_question as the central lesson explored, content_angle as the framing lens, and subtopics_covered as required analysis points. Include an explicit section connecting this case to the cluster's strategy with links to the hub, an execution post, and a buying helper post. End with generalized lessons, limits of the example, a FAQ, and a CTA. Do not invent named businesses, private metrics, or unverifiable claims; if operator input is missing, generate using public data only and flag the asset for review."
 }

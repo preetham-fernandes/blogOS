@@ -1,0 +1,235 @@
+{
+  "hub": {
+    "id": "hubs",
+    "role": "hub",
+    "locked_to_slot": 1,
+    "max_per_cluster": 1,
+    "operator_input_required": false,
+    "operator_fields": [],
+    "fallback_behavior_if_missing_operator_input": "not_applicable_no_operator_fields_required",
+    "title_pattern": "broad, problem-aligned, geo-inclusive where relevant",
+    "grounding": true,
+    "temperature": 0.3,
+    "internal_linking": {
+      "must_link_to_hub": false,
+      "may_link_to_siblings": true,
+      "anchor_style": "contextual, navigational, problem-solution oriented",
+      "preferred_targets": [
+        "all support slots"
+      ]
+    },
+    "slot_field_bindings": {
+      "recommended_cluster_direction": "hub_angle_seed",
+      "support_slot_summaries": "section_blueprints",
+      "conversion_goal": "primary_cta",
+      "target_queries": "seo_phrasing_reference",
+      "cluster_narrative_seed": "cluster_narrative",
+      "section_priority_order": "flow_order"
+    },
+    "gemini_slot_hint": "Hub pillar post. Broad, problem-aligned title. Not listicle-style. Feels like the parent page for the cluster."
+  },
+  "informational": {
+    "id": "informational",
+    "role": "support",
+    "locked_to_slot": null,
+    "max_per_cluster": null,
+    "operator_input_required": true,
+    "operator_fields": [
+      "concept_name_and_primary_question",
+      "icp_and_context",
+      "cluster_problem_link",
+      "key_components_to_cover",
+      "typical_examples_or_use_cases"
+    ],
+    "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+    "title_pattern": "What is [concept]? Definition, examples and key insights / [Concept] explained: how it works, why it matters, common mistakes / [Concept] in [region/segment]: basics, benefits, best practices",
+    "grounding": true,
+    "temperature": 0.4,
+    "internal_linking": {
+      "must_link_to_hub": true,
+      "must_link_to_execution": true,
+      "must_link_to_buying_helper": true,
+      "may_link_to_siblings": true,
+      "anchor_style": "explanatory, question-answering",
+      "preferred_targets": [
+        "hub",
+        "execution post",
+        "buying helper post",
+        "case study or opinion post"
+      ]
+    },
+    "slot_field_bindings": {
+      "concept_name_and_primary_question": "concept_and_question",
+      "icp_and_context": "audience_and_context",
+      "cluster_problem_link": "cluster_problem_reference",
+      "key_components_to_cover": "components_data",
+      "typical_examples_or_use_cases": "examples_data",
+      "content_angle": "framing_directive",
+      "target_queries": "seo_phrasing_reference",
+      "conversion_goal": "primary_cta"
+    },
+    "gemini_slot_hint": "Informational concept explainer. Title states the concept/question, hints at value (definition, examples, key insights)."
+  },
+  "execution": {
+    "id": "execution",
+    "role": "support",
+    "locked_to_slot": null,
+    "max_per_cluster": null,
+    "operator_input_required": true,
+    "operator_fields": [
+      "task_statement_and_outcome",
+      "icp_and_context",
+      "main_steps_or_phases",
+      "non_negotiable_constraints"
+    ],
+    "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+    "title_pattern": "How to [do X] for [ICP] in [year]: step-by-step guide / [Process] checklist / A complete workflow to [outcome] without [pain]",
+    "grounding": true,
+    "temperature": 0.3,
+    "internal_linking": {
+      "must_link_to_hub": true,
+      "must_link_to_buying_helper": true,
+      "must_link_to_case_study": true,
+      "anchor_style": "practical, task-oriented",
+      "preferred_targets": [
+        "hub",
+        "buying helper post",
+        "case study"
+      ]
+    },
+    "slot_field_bindings": {
+      "task_statement_and_outcome": "task_and_outcome",
+      "icp_and_context": "audience_and_context",
+      "main_steps_or_phases": "step_phases",
+      "non_negotiable_constraints": "constraint_notes",
+      "content_angle": "framing_directive",
+      "target_queries": "seo_phrasing_reference",
+      "conversion_goal": "primary_cta"
+    },
+    "gemini_slot_hint": "Step-by-step execution/how-to post. Title has clear 'how to'/'step-by-step'/'checklist' phrasing tied to the task and outcome."
+  },
+  "buying_helper": {
+    "id": "buying_helper",
+    "role": "support",
+    "locked_to_slot": null,
+    "max_per_cluster": null,
+    "operator_input_required": true,
+    "operator_fields": [
+      "icp_and_core_problem",
+      "options_or_plans_to_include",
+      "evaluation_criteria_priority",
+      "known_price_ranges",
+      "non_negotiable_constraints"
+    ],
+    "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+    "title_pattern": "Best [category] for [ICP] in [year]: pricing, options and how to choose / [Product] pricing in [year] / [A] vs [B] vs [C]: honest comparison",
+    "grounding": true,
+    "temperature": 0.4,
+    "internal_linking": {
+      "must_link_to_hub": true,
+      "must_link_to_case_study": true,
+      "must_link_to_execution": true,
+      "must_receive_link_from_hub_as": "how_to_choose_or_pricing_page",
+      "anchor_style": "commercial, decision-oriented",
+      "preferred_targets": [
+        "hub",
+        "case study",
+        "execution post"
+      ]
+    },
+    "slot_field_bindings": {
+      "icp_and_core_problem": "audience_and_problem_context",
+      "options_or_plans_to_include": "options_data",
+      "evaluation_criteria_priority": "criteria_list",
+      "known_price_ranges": "pricing_data",
+      "non_negotiable_constraints": "constraint_notes",
+      "content_angle": "framing_directive",
+      "target_queries": "seo_phrasing_reference",
+      "conversion_goal": "primary_cta"
+    },
+    "gemini_slot_hint": "Buying-helper/decision-support post. Title has a commercial keyword (best, vs, pricing, cost)."
+  },
+  "case_study": {
+    "id": "case_study",
+    "role": "support",
+    "locked_to_slot": null,
+    "max_per_cluster": 1,
+    "operator_input_required": true,
+    "operator_fields": [
+      "case_entity",
+      "case_sector_and_region",
+      "core_problem_statement",
+      "top_metrics_or_outcomes",
+      "approach_steps_summary",
+      "notable_constraints_or_decisions"
+    ],
+    "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+    "title_pattern": "How [Company] increased [metric] by [X%] using [approach] / Inside [Company]'s [outcome]: a real-world case study",
+    "grounding": true,
+    "temperature": 0.4,
+    "internal_linking": {
+      "must_link_to_hub": true,
+      "must_link_to_execution": true,
+      "must_link_to_buying_helper": true,
+      "may_link_to_siblings": true,
+      "anchor_style": "contextual, evidence-led",
+      "preferred_targets": [
+        "hub",
+        "related execution post",
+        "related buying helper post"
+      ]
+    },
+    "slot_field_bindings": {
+      "content_angle": "analysis_frame",
+      "primary_question": "case_question",
+      "subtopics_covered": "analysis_points",
+      "conversion_goal": "cta_offer",
+      "target_queries": "seo_phrasing_reference",
+      "case_entity": "subject_entity",
+      "top_metrics_or_outcomes": "results_data"
+    },
+    "gemini_slot_hint": "Third-party/industry case study, never the agency's own client work. Title names the company/entity and key outcome."
+  },
+  "opinion_personal": {
+    "id": "opinion_personal",
+    "role": "support",
+    "locked_to_slot": null,
+    "max_per_cluster": 1,
+    "operator_input_required": true,
+    "operator_fields": [
+      "thesis_statement",
+      "audience_segment_and_region",
+      "prevailing_belief_or_approach",
+      "concrete_observations",
+      "specific_example_or_story",
+      "guiding_principle_or_model",
+      "expert_name"
+    ],
+    "fallback_behavior_if_missing_operator_input": "do_not_generate",
+    "title_pattern": "Why most [common approach] to [cluster topic] fails / The hard truth about [problem] / Stop doing [popular tactic]: a better way to [outcome]",
+    "grounding": false,
+    "temperature": 0.75,
+    "internal_linking": {
+      "must_link_to_hub": true,
+      "minimum_sibling_links": 2,
+      "must_receive_link_from_hub": true,
+      "anchor_style": "natural, reflective",
+      "preferred_targets": [
+        "hub",
+        "informational post",
+        "execution or buying helper post"
+      ]
+    },
+    "slot_field_bindings": {
+      "thesis_statement": "core_argument",
+      "prevailing_belief_or_approach": "contrast_point",
+      "concrete_observations": "supporting_evidence",
+      "specific_example_or_story": "illustrative_example",
+      "guiding_principle_or_model": "reusable_framework",
+      "audience_segment_and_region": "audience_context",
+      "content_angle": "framing_directive",
+      "target_queries": "seo_phrasing_reference"
+    },
+    "gemini_slot_hint": "Opinion/personal-view post. Title promises one specific sharpened insight, first-person framing."
+  }
+}

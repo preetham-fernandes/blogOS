@@ -37,6 +37,7 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
 
     # ── Prefill values ────────────────────────────────────────────────────────
     _pre_name = _existing_brief.get("cluster_name", "") if _editing_same else ""
+    _pre_seed = _existing_brief.get("seed_query", "") if _editing_same else ""
     _pre_problem = (
         _existing_brief.get("problem_statement", "") if _editing_same else ""
     )
@@ -75,6 +76,15 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
                 value=_pre_name,
                 placeholder='e.g. "Dental implants for anxious patients"',
             )
+            f_seed_query = st.text_input(
+                "Seed Query / Anchor Keyword *",
+                value=_pre_seed,
+                placeholder='e.g. "dental implants for anxious patients auckland"',
+                help=(
+                    "A short, natural search phrase someone would actually type. "
+                    "This anchors the SERP insight to a real query."
+                ),
+            )
             f_problem_statement = st.text_area(
                 "Problem Statement *",
                 value=_pre_problem,
@@ -102,6 +112,8 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
             errors = []
             if not f_cluster_name.strip():
                 errors.append("Cluster Name is required.")
+            if not f_seed_query.strip():
+                errors.append("Seed Query / Anchor Keyword is required.")
             if not f_problem_statement.strip():
                 errors.append("Problem Statement is required.")
 
@@ -125,6 +137,7 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
                     "client_id": client_id,
                     "client_name": client.get("name", ""),
                     "cluster_name": cluster_name_clean,
+                    "seed_query": f_seed_query.strip(),
                     "problem_statement": f_problem_statement.strip(),
                     "strategist_notes": f_strategist_notes.strip(),
                     "icp": client.get("icp", ""),
@@ -146,6 +159,9 @@ def render_cluster_brief(client_id: str, client: dict) -> None:
             with c1:
                 st.markdown(f"**Cluster ID:** `{_saved_brief['cluster_id']}`")
                 st.markdown(f"**Cluster Name:** {_saved_brief['cluster_name']}")
+                st.markdown(
+                    f"**Seed Query:** `{_saved_brief.get('seed_query', '—')}`"
+                )
             with c2:
                 st.markdown(
                     f"**Client:** {_saved_brief['client_name']} "

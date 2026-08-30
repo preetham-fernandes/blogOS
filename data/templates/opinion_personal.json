@@ -2,27 +2,119 @@
   "id": "opinion_personal",
   "label": "Opinion / Personal View",
   "emoji": "🎙️",
-  "description": "High-trust, human-voice post. POV, lessons learned, expert commentary. Strong EEAT through personal authority. Operator provides the human substance; AI structures and expands.",
+  "description": "High-trust, first-person thought-leadership post. Presents a clear, specific point of view that bridges informational/execution content and buying-helper content, strengthens EEAT through experience and judgment, and gives the reader a reusable mental model. Operator provides the real stance, observations, and examples; AI structures, expands, and drafts in first person.",
   "role": "support",
   "locked_to_slot": null,
   "max_per_cluster": 1,
   "grounding": false,
-  "temperature": 0.85,
+  "temperature": 0.75,
   "operator_input_required": true,
   "operator_fields": [
-    "pov_angle",
-    "expert_name",
-    "lesson_learned",
-    "personal_commentary_notes"
+    "thesis_statement",
+    "audience_segment_and_region",
+    "prevailing_belief_or_approach",
+    "concrete_observations",
+    "specific_example_or_story",
+    "guiding_principle_or_model",
+    "expert_name"
   ],
-  "title_pattern": "Why I believe [X], The truth about [problem], [X] lessons from [experience]",
+  "fallback_behavior_if_missing_operator_input": "do_not_generate",
+  "min_word_count": 1100,
+  "max_word_count": 1600,
+  "title_pattern": "Why most [common approach] to [cluster topic] fails, The hard truth about [problem] in [industry/region], Stop doing [popular tactic]: a better way to [outcome]",
+  "slot_field_bindings": {
+    "thesis_statement": "core_argument",
+    "prevailing_belief_or_approach": "contrast_point",
+    "concrete_observations": "supporting_evidence",
+    "specific_example_or_story": "illustrative_example",
+    "guiding_principle_or_model": "reusable_framework",
+    "audience_segment_and_region": "audience_context",
+    "content_angle": "framing_directive",
+    "target_queries": "seo_phrasing_reference"
+  },
+  "narrative_beats_required": [
+    "hook_and_context",
+    "stated_thesis_in_intro",
+    "prevailing_belief_or_approach",
+    "why_it_fails_or_is_limited",
+    "core_insight_or_reframe",
+    "guiding_principle_or_model",
+    "illustrative_example_or_micro_case",
+    "implications_for_reader",
+    "actionable_recommendations",
+    "faq",
+    "closing_and_cta"
+  ],
+  "seo_support": {
+    "primary_keyword_focus_required": true,
+    "secondary_keyword_support_required": true,
+    "entity_terms_to_include_required": true,
+    "search_hook_required": true
+  },
+  "aeo_support": {
+    "direct_opinion_summary_required": true,
+    "key_takeaways_summary_required": true,
+    "faq_answer_style": "short_explicit_self_contained"
+  },
+  "geo_support": {
+    "expert_identity_required": true,
+    "credibility_context_required": true,
+    "claim_and_reasoning_clarity_required": true,
+    "quote_worthy_takeaway_required": true
+  },
+  "authority_support": {
+    "where_this_applies_required": true,
+    "where_this_does_not_apply_required": true,
+    "common_misconceptions_required": true,
+    "practical_implication_required": true
+  },
+  "must_include": [
+    "hook sentence that grabs attention in the first 1-2 lines",
+    "clearly stated thesis/stance in first person within the intro, before any diagnosis begins",
+    "description of the prevailing belief or common approach",
+    "explanation of why that prevailing approach fails or is limited, with 2-3 concrete failure modes",
+    "the core insight or reframe that differs from the mainstream",
+    "a guiding principle, heuristic, or mental model the reader can reuse",
+    "at least one illustrative example or micro-case (anonymized or composite, not fabricated as fact)",
+    "implications section spelling out risk of ignoring the insight and upside of adopting it",
+    "a distinct actionable-recommendations section with 3-5 concrete steps the reader can start now",
+    "links to hub and at least two other cluster posts as next steps",
+    "FAQ section that clarifies objections and re-anchors the stance",
+    "memorable closing line restating the stance",
+    "non-pushy CTA"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": true,
+    "minimum_sibling_links": 2,
+    "must_receive_link_from_hub": true,
+    "anchor_style": "natural, reflective",
+    "preferred_targets": [
+      "hub",
+      "informational post",
+      "execution or buying helper post"
+    ]
+  },
+  "avoid": [
+    "generic thought-leadership filler or restating best practices without a distinct stance",
+    "over-structuring the voice into corporate copy",
+    "fabricated personal stories presented as verified fact",
+    "aggressive sales language",
+    "vague conviction without reasoning",
+    "absolute claims with no nuance, limits, or exceptions",
+    "duplicating the informational post's explanation instead of sharpening or challenging it"
+  ],
   "heading_structure": [
     "H1 opinion title",
-    "H2 the context",
-    "H2 the argument or lesson",
+    "H2 hook and context",
+    "H2 my view in one sentence",
+    "H2 what most people believe or do (and why it falls short)",
+    "H2 the insight that changes this",
+    "H2 how this looks in practice (example or micro-case)",
     "H2 what this means for you",
+    "H2 how to apply this now",
+    "H2 FAQ",
     "H2 final thoughts"
   ],
-  "gemini_slot_hint": "This slot is an opinion or personal view post. Generate a title that takes a clear stance or shares a personal insight on the cluster problem. It should feel like it comes from a real expert, not a brand. Use first-person framing where natural.",
-  "gemini_draft_hint": "Write in a human, expert voice. Use the operator provided POV angle, expert name, and lesson learned as the backbone. Do not over-structure — this should feel like a real person speaking. Avoid generic advice. Include the personal commentary notes from the operator. End with a genuine, non-pushy CTA."
+  "gemini_slot_hint": "This slot is an opinion or personal-view thought-leadership post. Generate a title that promises one specific, sharpened insight, not a vague 'thoughts on X.' It should feel like it comes from a real expert with a distinct stance, not a brand restating best practices. Use first-person framing throughout.",
+  "gemini_draft_hint": "Write in a human, expert, first-person voice. State thesis_statement clearly in the intro before any diagnosis. Contrast it against prevailing_belief_or_approach and explain concretely why that approach falls short, using concrete_observations as supporting evidence. Present guiding_principle_or_model as a reusable mental model, and use specific_example_or_story to show the insight applied in practice. Spell out implications for the reader, then include a distinct actionable-recommendations section with 3-5 steps. Use content_angle as the framing directive and target_queries as phrasing guidance only. Link naturally to the hub and at least two other cluster posts. End with a quote-worthy closing line and a genuine, non-pushy CTA. Do not over-structure into corporate copy, and do not fabricate stories as verified fact. If operator input is missing, do not draft this asset."
 }

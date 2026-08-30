@@ -1,22 +1,167 @@
 {
   "id": "execution",
-  "label": "Execution (How-To / Checklist)",
+  "label": "Execution / How-To",
   "emoji": "⚙️",
-  "description": "Consideration-stage post. Guides the reader through a process, checklist, or step-by-step action. Answers How questions.",
+  "description": "Step-by-step, do-this-now guide that solves a clearly defined task for the reader. Translates the hub's strategy and informational posts into concrete, chronological steps, checklists, and workflows. Functions as the 'how to actually do it' asset in the cluster.",
   "role": "support",
   "locked_to_slot": null,
   "max_per_cluster": null,
   "grounding": true,
   "temperature": 0.3,
-  "operator_input_required": false,
-  "operator_fields": [],
-  "title_pattern": "How to [action], Step-by-step [process], [X]-step checklist",
-  "heading_structure": [
-    "H1 how-to question",
-    "H2 numbered steps with H3 sub-steps",
-    "H2 common mistakes",
-    "H2 FAQ"
+  "operator_input_required": true,
+  "operator_fields": [
+    "task_statement_and_outcome",
+    "icp_and_context",
+    "main_steps_or_phases",
+    "non_negotiable_constraints"
   ],
-  "gemini_slot_hint": "This slot targets how-to or procedural intent. Generate a title starting with How to or a step/checklist format. Address a specific action the ICP wants to take related to the cluster problem.",
-  "gemini_draft_hint": "Write as a step-by-step guide. Include a short intro, 4 to 6 numbered H2 steps, a common mistakes section, a FAQ, and a CTA to the hub or service page."
+  "fallback_behavior_if_missing_operator_input": "generate_with_public_data_only_and_flag_for_review",
+  "min_word_count": 1400,
+  "max_word_count": 2200,
+  "title_pattern": "How to [do X] for [ICP] in [year]: step-by-step guide, [Process] checklist: exactly how to [outcome] in [context/region], A complete workflow to [outcome] without [major pain]",
+  "slot_field_bindings": {
+    "task_statement_and_outcome": "task_and_outcome",
+    "icp_and_context": "audience_and_context",
+    "main_steps_or_phases": "step_phases",
+    "non_negotiable_constraints": "constraint_notes",
+    "content_angle": "framing_directive",
+    "target_queries": "seo_phrasing_reference",
+    "conversion_goal": "primary_cta"
+  },
+  "fact_verifiability_rule": "every tool, setting, or specific claim must trace to a grounded source or operator-confirmed input; never invent features or compliance claims",
+  "step_format_rule": "steps must be numbered, chronological, and each instruction must start with an action verb",
+  "prerequisites_and_definitions": {
+    "required": true,
+    "fields": {
+      "access_requirements": "array",
+      "minimum_resources": "array",
+      "key_definitions": [
+        {
+          "term": "string",
+          "plain_explanation": "string"
+        }
+      ]
+    }
+  },
+  "process_overview": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 7,
+    "description": "one-sentence summary per step, rendered before the detailed execution section to give the mental map upfront"
+  },
+  "step_schema": {
+    "required": true,
+    "min_steps": 4,
+    "max_steps": 9,
+    "fields": {
+      "objective": "one line stating what this step achieves",
+      "instructions": "array of 3-8 verb-led sub-steps",
+      "example_or_template": "optional sample setting, snippet, or table",
+      "success_criteria": "you're done when [conditions] are true",
+      "common_mistake_to_avoid": "optional line noting a frequent error and its consequence"
+    }
+  },
+  "variations_and_branches": {
+    "required": false,
+    "recommended": true,
+    "item_schema": [
+      "scenario_type",
+      "condition",
+      "modified_instructions"
+    ],
+    "description": "covers differences by segment, region, or tech stack without bloating the main step flow"
+  },
+  "qa_validation_checklist": {
+    "required": true,
+    "min_items": 3,
+    "item_schema": [
+      "check_description",
+      "what_good_looks_like"
+    ]
+  },
+  "maintenance_and_iteration": {
+    "required": true,
+    "fields": [
+      "review_cadence",
+      "trigger_signals_for_change",
+      "related_cluster_links"
+    ]
+  },
+  "troubleshooting": {
+    "required": true,
+    "min_items": 3,
+    "max_items": 6,
+    "item_schema": [
+      "symptom",
+      "likely_cause",
+      "quick_fix"
+    ]
+  },
+  "seo_support": {
+    "how_to_keyword_in_title_required": true,
+    "entity_terms_to_include_required": true,
+    "secondary_keyword_support_required": true
+  },
+  "aeo_support": {
+    "step_extractable_format_required": true,
+    "process_overview_summary_required": true,
+    "faq_answer_style": "short_explicit_self_contained"
+  },
+  "geo_support": {
+    "claim_support_required": true,
+    "tool_and_setting_specificity_required": true,
+    "named_entities_required": true
+  },
+  "authority_support": {
+    "common_pitfalls_required": true,
+    "practical_implication_required": true,
+    "who_this_applies_to_required": true
+  },
+  "must_include": [
+    "who this guide is for and what you'll achieve, stated in the intro",
+    "prerequisites and key definitions before steps begin",
+    "a high-level process overview (3-7 one-sentence steps) before the detailed execution",
+    "detailed numbered steps following step_schema: objective, instructions, example/template, success criteria, common mistake",
+    "variations or branches for major scenario differences where relevant",
+    "a QA/validation checklist confirming correct execution",
+    "a maintenance and iteration section with review cadence and trigger signals",
+    "a troubleshooting section with symptom, likely cause, and quick fix for 3-6 common issues",
+    "FAQ section answering execution-specific questions (time required, skill needed, what if a step fails, regional/segment variation)",
+    "CTA tied to the conversion goal plus links to hub, buying helper, and case study"
+  ],
+  "internal_linking": {
+    "must_link_to_hub": true,
+    "must_link_to_buying_helper": true,
+    "must_link_to_case_study": true,
+    "anchor_style": "practical, task-oriented",
+    "preferred_targets": [
+      "hub",
+      "buying helper post",
+      "case study"
+    ]
+  },
+  "avoid": [
+    "skipping prerequisites and jumping straight into steps",
+    "steps that are not chronological or do not start with action verbs",
+    "vague instructions without success criteria",
+    "inventing tool features, settings, or compliance claims not grounded or operator-confirmed",
+    "no QA or troubleshooting section, leaving failure modes unaddressed",
+    "treating the process as one-time with no maintenance guidance",
+    "overly generic steps that could apply to any task rather than the specific cluster problem"
+  ],
+  "heading_structure": [
+    "H1 execution guide title",
+    "H2 who this is for and what you'll achieve",
+    "H2 prerequisites and key definitions",
+    "H2 process overview",
+    "H2 step-by-step instructions",
+    "H2 variations for different scenarios",
+    "H2 quality assurance and validation",
+    "H2 maintenance and iteration",
+    "H2 troubleshooting and common pitfalls",
+    "H2 FAQ",
+    "H2 CTA section"
+  ],
+  "gemini_slot_hint": "This slot is a step-by-step execution/how-to post. Generate a title with clear 'how to' or 'step-by-step' or 'checklist' phrasing tied to the specific task and outcome in the cluster problem. Title should make the task and outcome obvious.",
+  "gemini_draft_hint": "Write as a precise, chronological how-to guide grounded in real tool/setting specifics (never invented features or compliance claims). Open with who the guide is for and the outcome promised, then prerequisites_and_definitions, then a process_overview of 3-7 one-sentence steps. Write detailed steps using step_schema exactly: objective, verb-led instructions, optional example/template, success criteria, and an optional common mistake. Add variations_and_branches only where scenarios genuinely differ. Include qa_validation_checklist, maintenance_and_iteration, and troubleshooting sections. Use task_statement_and_outcome, icp_and_context, main_steps_or_phases, and non_negotiable_constraints as the factual backbone, content_angle as framing directive, and target_queries as phrasing guidance only. Link to hub, a buying helper post, and a case study. Close with FAQ and a CTA aligned to conversion_goal. If operator input is missing, generate using public/grounded data only and flag the asset for review."
 }
