@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 from functools import lru_cache
 
+
 TEMPLATES_DIR = Path(__file__).parent.parent / "data" / "templates"
+METADATA_DIR = Path(__file__).parent.parent / "data" / "metadata"
 
 
 def load_template(template_id: str) -> dict:
@@ -20,18 +22,45 @@ def load_template(template_id: str) -> dict:
 
 @lru_cache(maxsize=1)
 def load_all_templates() -> dict[str, dict]:
-    """Load and return all templates as a dict keyed by id, sorted alphabetically."""
+    """Load and return all 6 templates as a dict keyed by id, sorted alphabetically.
+
+    data/templates/ must contain ONLY the six real template definitions.
+    If a file here is missing an 'id' key, that's a real bug — fail loudly
+    rather than silently skipping it, so a broken or misplaced file is
+    never hidden. Non-template metadata (e.g. condensed Stage 3D metadata)
+    belongs in data/metadata/, loaded via get_condensed_template_metadata().
+    """
     templates: dict[str, dict] = {}
     for path in sorted(TEMPLATES_DIR.glob("*.json")):
         with path.open("r", encoding="utf-8") as f:
             template = json.load(f)
-        # Skip any non-template JSON (e.g. condensed metadata) that doesn't have an 'id'
         if "id" not in template:
-            # Optional: print a one-time warning so you know which file is being skipped
-            print(f"[templates] Skipping non-template JSON file without 'id': {path.name}")
-            continue
+            raise KeyError(
+                f"Template file '{path.name}' is missing a top-level 'id' key. "
+                f"data/templates/ must contain only the six template definitions — "
+                f"if this is metadata or a non-template file, move it to "
+                f"data/metadata/ instead."
+            )
         templates[template["id"]] = template
     return templates
+
+
+@lru_cache(maxsize=1)
+def get_condensed_template_metadata() -> dict:
+    """Load the compact Stage 3D template metadata.
+
+    This is a separate, smaller dataset (only ~12 fields per template)
+    used exclusively by Stage 3D's slot-strategy prompt, keeping that
+    Gemini call's token cost low. It intentionally lives outside
+    data/templates/ so it is never picked up by load_all_templates().
+    """
+    path = METADATA_DIR / "condensed_template_metadata.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Condensed template metadata not found. Expected file: {path}"
+        )
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def get_selector_options() -> list[tuple[str, str]]:
